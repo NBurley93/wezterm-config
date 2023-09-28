@@ -11,17 +11,15 @@ bg = {
 	--},
 	{
 		source = {
-			File = "C:\\Users\\nickb\\OneDrive\\Pictures\\anime_render_96_by_michelleurs_d81cq66-fullview.png",
+			File = "Pictures/wp3.png",
 		},
 		--horizontal_align = 'Right',
-		horizontal_offset = '-10%',
-		vertical_offset = '-10%',
-		height = '457',
-		width = '434',
+		height = 'Cover',
 		repeat_x = 'NoRepeat',
 		repeat_y = 'NoRepeat',
 		vertical_align = 'Bottom',
-		horizontal_align = 'Right'
+		horizontal_align = 'Right',
+		opacity = 0.15,
 	},
 	{
 		source = {

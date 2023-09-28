@@ -13,8 +13,6 @@ end
 config = require('platform').configure(config)
 config = require('frontend').configure(config)
 
-config.background = require('backgrounds')
-
 wezterm.on("update-right-status", function(window, pane)
 	local date = wezterm.strftime("%Y-%m-%d %H:%M:%S")
 
