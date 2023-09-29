@@ -20,6 +20,11 @@ function M.configure(cfg)
 	end
 	if local_platform == MACOS or local_platform == MACSIL then
 		cfg.background = require("background_macos")
+		cfg.font = wezterm.font("3270 Nerd Font Mono", { weight = "Bold", italic = true })
+		cfg.color_scheme = "Kanagawa (Gogh)"
+		cfg.font_size = 18.0
+		cfg.initial_cols = 120
+		cfg.initial_rows = 45
 	end
 	if local_platform == LINUX then
 		cfg.font = wezterm.font("3270 Nerd Font Mono", { weight = "Bold", italic = true })
