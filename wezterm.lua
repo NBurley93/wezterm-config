@@ -23,7 +23,6 @@ wezterm.on("update-right-status", function(window, pane)
 	}))
 end)
 
-config.window_background_opacity = 1
 config.enable_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = false
 

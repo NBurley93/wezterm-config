@@ -1,25 +1,16 @@
 bg = {
-	--{
-	--	source = {
-	--		File = "C:\\Users\\nickb\\OneDrive\\Pictures\\1675907916097944.jpg",
-			--File = "C:\\Users\\nickb\\OneDrive\\Pictures\\1691562026051702.png",
-	--	},
-	--	opacity = 1,
-		--width = "100%",
-		--height = "100%",
-	--	height = 'Cover'
-	--},
 	{
 		source = {
-			File = "Pictures/wp3.png",
+			File = "C:\\Users\\nickb\\OneDrive\\Pictures\\129om.png",
 		},
-		--horizontal_align = 'Right',
-		height = 'Cover',
-		repeat_x = 'NoRepeat',
-		repeat_y = 'NoRepeat',
-		vertical_align = 'Bottom',
-		horizontal_align = 'Right',
-		opacity = 0.15,
+		opacity = 1,
+		width = "20%",
+		repeat_x = "NoRepeat",
+		repeat_y = "NoRepeat",
+		height = "45%",
+		vertical_align = "Bottom",
+		horizontal_align = "Right",
+		horizontal_offset = "-10%",
 	},
 	{
 		source = {
