@@ -13,7 +13,7 @@ end
 config = require('platform').configure(config)
 config = require('frontend').configure(config)
 
-wezterm.on("update-right-status", function(window, pane)
+wezterm.on("update-right-status", function(window, _)
 	local date = wezterm.strftime("%Y-%m-%d %H:%M:%S")
 
 	window:set_right_status(wezterm.format({
