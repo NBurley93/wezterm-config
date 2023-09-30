@@ -19,7 +19,7 @@ bg = {
 		repeat_y = 'NoRepeat',
 		vertical_align = 'Bottom',
 		horizontal_align = 'Right',
-		opacity = 0.15,
+		opacity = 1.00,
 	},
 	{
 		source = {
@@ -48,7 +48,7 @@ bg = {
 		},
 		width = "100%",
 		height = "100%",
-		opacity = 0.30,
+		opacity = 0.55,
 	},
 	{
 		source = {
@@ -56,7 +56,7 @@ bg = {
 		},
 		width = "100%",
 		height = "100%",
-		opacity = 0.55,
+		opacity = 0.85,
 	}
 }
 return bg
