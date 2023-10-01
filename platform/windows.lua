@@ -13,6 +13,7 @@ function M.configure(cfg)
 	cfg.initial_cols = 120
 	cfg.initial_rows = 45
 	cfg.background = require("background.windows")
+	cfg.automatically_reload_config = false
 	return cfg
 end
 
