@@ -19,13 +19,13 @@ bg = {
 					--'#0f0c29',
 					--'#302b63',
 					--'#24243e',
-					'#00ffff',
-					'#25bfff',
-					'#4b7fff',
-					'#703fff',
-					'#9600ff',
+					"#00ffff",
+					"#25bfff",
+					"#4b7fff",
+					"#703fff",
+					"#9600ff",
 				},
-				orientation = 'Vertical',
+				orientation = "Vertical",
 				--orientation = {
 				--	Radial = {
 				--		cx = 0.75,
@@ -33,8 +33,8 @@ bg = {
 				--		radius = 1.25,
 				--	},
 				--},
-				interpolation = 'Linear',
-				blend = 'Rgb'
+				interpolation = "Linear",
+				blend = "Rgb",
 			},
 		},
 		width = "100%",
@@ -43,11 +43,11 @@ bg = {
 	},
 	{
 		source = {
-			Color = 'black'
+			Color = "black",
 		},
 		width = "100%",
 		height = "100%",
 		opacity = 0.55,
-	}
+	},
 }
 return bg
