@@ -9,7 +9,7 @@ function M.configure(cfg)
 		{ family = "FiraCode Nerd Font", weight = 'Regular', italic = true},
 	}
 	cfg.font_size = 12.0
-	cfg.color_scheme = "Kanagawa (Gogh)"
+	cfg.color_scheme = "Bim (Gogh)"
 	cfg.initial_cols = 120
 	cfg.initial_rows = 45
 	cfg.background = require("background.windows")
