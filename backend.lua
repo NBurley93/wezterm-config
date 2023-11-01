@@ -2,13 +2,13 @@ local wezterm = require('wezterm')
 
 local M = {}
 
-local platform_preferred_backend = require('..platform').preferred_backend
+local platform_preferred_backend = require('..platform').get_preferred_backend()
 
 function M.config(cfg)
+	cfg.front_end = 'WebGpu'
 	for _, gpu in ipairs(wezterm.gui.enumerate_gpus()) do
-		if gpu.backend == platform_preferred_backend then
+		if gpu.backend == platform_preferred_backend and gpu.device_type == 'DiscreteGpu' then
 			cfg.webgpu_preferred_adapter = gpu
-			cfg.front_end = 'WebGpu'
 			break
 		end
 	end

@@ -6,9 +6,16 @@ local LINUX = "x86_64-unknown-linux-gnu"
 local wezterm = require("wezterm")
 local local_platform = wezterm.target_triple
 
-local M = {
-	preferred_backend = 'Vulkan'
-}
+print(local_platform)
+
+local M = {}
+
+function M.get_preferred_backend()
+	if local_platform == MACOS or local_platform == MACSIL then
+		return 'Metal'
+	end
+	return 'Vulkan'
+end
 
 function M.config(cfg)
 	if local_platform == WINDOWS then
