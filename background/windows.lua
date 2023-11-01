@@ -1,7 +1,7 @@
 bg = {
 	{
 		source = {
-			File = "C:\\Users\\nickb\\OneDrive\\Pictures\\129om.png",
+			File = "C:\\Users\\nickb\\Pictures\\vaporgal_render.png",
 		},
 		opacity = 1,
 		width = "20%",
