@@ -1,33 +1,21 @@
-bg = {
-	--{
-	--	source = {
-	--		File = "C:\\Users\\nickb\\OneDrive\\Pictures\\1675907916097944.jpg",
-	--File = "C:\\Users\\nickb\\OneDrive\\Pictures\\1691562026051702.png",
-	--	},
-	--	opacity = 1,
-	--width = "100%",
-	--height = "100%",
-	--	height = 'Cover'
-	--},
+local bg = {
 	{
 		source = {
-			File = "Pictures/wp3.png",
+			File = "Pictures/termbg-render.png",
 		},
-		--horizontal_align = 'Right',
-		height = "Cover",
+		width = "40cell",
+		height = "35cell",
 		repeat_x = "NoRepeat",
 		repeat_y = "NoRepeat",
 		vertical_align = "Bottom",
 		horizontal_align = "Right",
+		horizontal_offset = "-12cell",
 		opacity = 1.00,
 	},
 	{
 		source = {
 			Gradient = {
 				colors = {
-					--'#0f0c29',
-					--'#302b63',
-					--'#24243e',
 					"#00ffff",
 					"#25bfff",
 					"#4b7fff",
@@ -35,13 +23,6 @@ bg = {
 					"#9600ff",
 				},
 				orientation = "Vertical",
-				--orientation = {
-				--	Radial = {
-				--		cx = 0.75,
-				--		cy = 0.75,
-				--		radius = 1.25,
-				--	},
-				--},
 				interpolation = "Linear",
 				blend = "Rgb",
 			},

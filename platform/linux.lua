@@ -14,6 +14,7 @@ function M.configure(cfg)
 	cfg.color_scheme = "Kanagawa (Gogh)"
 	cfg.background = require("background.linux")
 	cfg.window_background_opacity = 0.8
+	cfg.automatically_reload_config = true
 	return cfg
 end
 
