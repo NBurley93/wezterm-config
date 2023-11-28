@@ -3,7 +3,7 @@ bg = {
 		source = {
 			File = "C:\\Users\\nickb\\Pictures\\vaporgal_render.png",
 		},
-		opacity = 1,
+		opacity = 0.85,
 		width = "20%",
 		repeat_x = "NoRepeat",
 		repeat_y = "NoRepeat",
@@ -39,7 +39,7 @@ bg = {
 		},
 		width = "100%",
 		height = "100%",
-		opacity = 0.30,
+		opacity = 0.25,
 	},
 	{
 		source = {
@@ -47,7 +47,7 @@ bg = {
 		},
 		width = "100%",
 		height = "100%",
-		opacity = 0.55,
+		opacity = 0.85,
 	},
 }
 return bg
