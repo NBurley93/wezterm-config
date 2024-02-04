@@ -9,11 +9,11 @@ function M.configure(cfg)
 		{ family = "FiraCode Nerd Font", weight = 'Regular', italic = true},
 	}
 	cfg.font_size = 12.0
-	cfg.color_scheme = "Bim (Gogh)"
-	cfg.initial_cols = 120
+	cfg.color_scheme = "Everblush"
+	cfg.initial_cols = 140
 	cfg.initial_rows = 45
 	cfg.background = require("background.windows")
-	cfg.automatically_reload_config = false
+	cfg.automatically_reload_config = true
 	return cfg
 end
 
