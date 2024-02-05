@@ -1,7 +1,7 @@
 bg = {
 	{
 		source = {
-			File = "~\\.config\\wezterm\\background\\gradient.jpg",
+			File = "/users/nburley/.config/wezterm/background/gradient.jpg",
 		},
 		opacity = 0.65,
 		width = "100%",
