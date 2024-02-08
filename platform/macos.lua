@@ -12,8 +12,8 @@ function M.configure(cfg)
 
 		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
 	})
-	cfg.color_scheme = "Kanagawa (Gogh)"
-	cfg.font_size = 15.0
+	cfg.color_scheme = "Everblush"
+	cfg.font_size = 18.0
 	cfg.initial_cols = 120
 	cfg.initial_rows = 45
 	cfg.window_background_opacity = 1.0

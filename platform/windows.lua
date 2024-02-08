@@ -8,7 +8,7 @@ function M.configure(cfg)
 		{ family = "Hack Nerd Font", weight = 'Regular', italic = true },
 		{ family = "FiraCode Nerd Font", weight = 'Regular', italic = true},
 	}
-	cfg.font_size = 12.0
+	cfg.font_size = 18.0
 	cfg.color_scheme = "Everblush"
 	cfg.initial_cols = 140
 	cfg.initial_rows = 45
