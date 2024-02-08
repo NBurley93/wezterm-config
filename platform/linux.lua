@@ -10,8 +10,8 @@ function M.configure(cfg)
 		},
 		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
 	})
-	cfg.font_size = 12.0
-	cfg.color_scheme = "Kanagawa (Gogh)"
+	cfg.font_size = 18.0
+	cfg.color_scheme = "Everblush"
 	cfg.background = require("background.linux")
 	cfg.window_background_opacity = 0.8
 	cfg.automatically_reload_config = true
