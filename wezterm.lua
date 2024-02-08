@@ -10,7 +10,8 @@ if wezterm.config_builder then
 	config = wezterm.config_builder()
 end
 
-config = require("topbar").config(require("frontend").config(require('backend').config(require("platform").config(config))))
+config =
+	require("topbar").config(require("frontend").config(require("backend").config(require("platform").config(config))))
 
 config.keys = require("keybinds")
 
