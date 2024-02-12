@@ -13,7 +13,7 @@ function M.configure(cfg)
 		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
 	})
 	cfg.color_scheme = "Everblush"
-	cfg.font_size = 18.0
+	cfg.font_size = 16.0
 	cfg.initial_cols = 120
 	cfg.initial_rows = 45
 	cfg.window_background_opacity = 1.0
