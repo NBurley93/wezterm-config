@@ -10,13 +10,6 @@ print(local_platform)
 
 local M = {}
 
-function M.get_preferred_backend()
-	if local_platform == MACOS or local_platform == MACSIL then
-		return 'Metal'
-	end
-	return 'Vulkan'
-end
-
 function M.config(cfg)
 	if local_platform == WINDOWS then
 		cfg = require("platform.windows").configure(cfg)
