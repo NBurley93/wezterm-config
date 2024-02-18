@@ -1,7 +1,13 @@
-local wezterm = require("wezterm")
+local wezterm = require('wezterm')
 local M = {}
 
-function M.config(cfg)
+function M.config()
+	local cfg = {}
+	cfg.animation_fps = 144
+	cfg.cursor_blink_rate = 800
+	cfg.default_cursor_style = "BlinkingBlock"
+	cfg.exit_behavior = 'CloseOnCleanExit'
+	cfg.exit_behavior_messaging = 'Brief'
 	wezterm.on("update-right-status", function(window, _)
 		local date = wezterm.strftime("%a, %b %d - %I:%M:%S %P")
 
@@ -14,7 +20,8 @@ function M.config(cfg)
 
 	cfg.enable_tab_bar = true
 	cfg.hide_tab_bar_if_only_one_tab = false
+
 	return cfg
 end
 
-return M
+return M.config()
