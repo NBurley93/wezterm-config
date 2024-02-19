@@ -5,6 +5,7 @@ local LINUX = "x86_64-unknown-linux-gnu"
 
 local wezterm = require("wezterm")
 local local_platform = wezterm.target_triple
+print("Config Location: " .. wezterm.config_dir)
 
 local function config_background(gradient_path)
 	return {
@@ -12,7 +13,7 @@ local function config_background(gradient_path)
 			source = {
 				File = gradient_path,
 			},
-			opacity = 0.80,
+			opacity = 0.65,
 			width = "100%",
 			height = "100%",
 		},
@@ -20,7 +21,7 @@ local function config_background(gradient_path)
 			source = {
 				Color = "black",
 			},
-			opacity = 0.68,
+			opacity = 0.85,
 			width = "100%",
 			height = "100%",
 		},
@@ -39,7 +40,7 @@ local function config_linux()
 	})
 	cfg.font_size = 14.0
 	cfg.color_scheme = "Everblush"
-	cfg.background = config_background("/home/nburley/.config/wezterm/gradient.jpg")
+	cfg.background = config_background(wezterm.config_dir .. "/gradient.jpg")
 	cfg.window_background_opacity = 0.8
 	cfg.automatically_reload_config = true
 	return cfg
@@ -48,7 +49,6 @@ end
 local function config_windows()
 	local cfg = {}
 	cfg.default_prog = { "pwsh" }
-	--cfg.font = wezterm.font("FiraCode Nerd Font Mono", { weight = "Regular", italic = true })
 	cfg.font = wezterm.font_with_fallback({
 		{ family = "Hack Nerd Font", weight = "Regular", italic = true },
 		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
@@ -57,14 +57,14 @@ local function config_windows()
 	cfg.color_scheme = "Everblush"
 	cfg.initial_cols = 140
 	cfg.initial_rows = 45
-	cfg.background = config_background("C:\\Users\\nickb\\.config\\wezterm\\gradient.jpg")
+	cfg.background = config_background(wezterm.config_dir .. "\\gradient.jpg")
 	cfg.automatically_reload_config = true
 	return cfg
 end
 
 local function config_macos()
 	local cfg = {}
-	cfg.background = config_background("/users/nburley/.config/wezterm/gradient.jpg")
+	cfg.background = config_background(wezterm.config_dir .. "/gradient.jpg")
 	cfg.font = wezterm.font_with_fallback({
 		{
 			family = "Hack Nerd Font",
