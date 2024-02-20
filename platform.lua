@@ -7,6 +7,14 @@ local wezterm = require("wezterm")
 local local_platform = wezterm.target_triple
 print("Config Location: " .. wezterm.config_dir)
 
+local DEFAULT_FONT_FAMILY = "Hack Nerd Font"
+local DEFAULT_FONT_WEIGHT = "Regular"
+local DEFAULT_FALLBACK_FONT_WEIGHT = "Regular"
+local DEFAULT_FALLBACK_FONT_FAMILY = "FiraCode Nerd Font"
+local DEFAULT_FONT_SIZE = 16.0
+local DEFAULT_COLOR_SCHEME = "Scarlet Protocol"
+local DEFAULT_RELOAD_CONFIG = true
+
 local function config_background(gradient_path)
 	return {
 		{
@@ -28,54 +36,42 @@ local function config_background(gradient_path)
 	}
 end
 
-local function config_linux()
+local function get_baseline_platform_config()
 	local cfg = {}
 	cfg.font = wezterm.font_with_fallback({
 		{
-			family = "Hack Nerd Font",
-			weight = "Regular",
+			family = DEFAULT_FONT_FAMILY,
+			weight = DEFAULT_FONT_WEIGHT,
 			italic = true,
 		},
-		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
+		{ family = DEFAULT_FALLBACK_FONT_FAMILY, weight = DEFAULT_FALLBACK_FONT_WEIGHT, italic = true },
 	})
-	cfg.font_size = 14.0
-	cfg.color_scheme = "Everblush"
-	cfg.background = config_background(wezterm.config_dir .. "/gradient.jpg")
+	cfg.font_size = DEFAULT_FONT_SIZE
+	cfg.color_scheme = DEFAULT_COLOR_SCHEME
 	cfg.window_background_opacity = 0.8
-	cfg.automatically_reload_config = true
+	cfg.automatically_reload_config = DEFAULT_RELOAD_CONFIG
+	return cfg
+end
+
+local function config_linux()
+	local cfg = get_baseline_platform_config()
+	cfg.font_size = 14.0
+	cfg.background = config_background(wezterm.config_dir .. "/gradient.jpg")
 	return cfg
 end
 
 local function config_windows()
-	local cfg = {}
+	local cfg = get_baseline_platform_config()
 	cfg.default_prog = { "pwsh" }
-	cfg.font = wezterm.font_with_fallback({
-		{ family = "Hack Nerd Font", weight = "Regular", italic = true },
-		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
-	})
-	cfg.font_size = 16.0
-	cfg.color_scheme = "Everblush"
 	cfg.initial_cols = 140
 	cfg.initial_rows = 45
 	cfg.background = config_background(wezterm.config_dir .. "\\gradient.jpg")
-	cfg.automatically_reload_config = true
 	return cfg
 end
 
 local function config_macos()
-	local cfg = {}
+	local cfg = get_baseline_platform_config()
 	cfg.background = config_background(wezterm.config_dir .. "/gradient.jpg")
-	cfg.font = wezterm.font_with_fallback({
-		{
-			family = "Hack Nerd Font",
-			weight = "Regular",
-			italic = true,
-		},
-
-		{ family = "FiraCode Nerd Font", weight = "Regular", italic = true },
-	})
-	cfg.color_scheme = "Everblush"
-	cfg.font_size = 16.0
 	cfg.initial_cols = 120
 	cfg.initial_rows = 45
 	cfg.window_background_opacity = 1.0
