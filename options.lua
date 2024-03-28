@@ -1,4 +1,4 @@
-local wezterm = require('wezterm')
+local wezterm = require("wezterm")
 local M = {}
 
 function M.config()
@@ -6,8 +6,9 @@ function M.config()
 	cfg.animation_fps = 144
 	cfg.cursor_blink_rate = 800
 	cfg.default_cursor_style = "BlinkingBlock"
-	cfg.exit_behavior = 'CloseOnCleanExit'
-	cfg.exit_behavior_messaging = 'Brief'
+	cfg.exit_behavior = "CloseOnCleanExit"
+	cfg.exit_behavior_messaging = "Brief"
+	cfg.enable_csi_u_key_encoding = true
 	wezterm.on("update-right-status", function(window, _)
 		local date = wezterm.strftime("%a, %b %d - %I:%M:%S %P")
 
