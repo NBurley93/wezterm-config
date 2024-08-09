@@ -67,6 +67,16 @@ local function config_windows()
 	cfg.initial_cols = 140
 	cfg.initial_rows = 45
 	cfg.background = config_background(wezterm.config_dir .. "\\gradient.jpg")
+
+	local mux = wezterm.mux
+	wezterm.on("gui-attached", function(domain)
+		local workspace = mux.get_active_workspace()
+		for _, window in ipairs(mux.all_windows()) do
+			if window:get_workspace() == workspace then
+				window:gui_window():maximize()
+			end
+		end
+	end)
 	return cfg
 end
 
