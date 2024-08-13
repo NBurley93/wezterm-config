@@ -12,7 +12,7 @@ local DEFAULT_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_FAMILY = "FiraCode Nerd Font"
 local DEFAULT_FONT_SIZE = 16.0
-local DEFAULT_COLOR_SCHEME = "Scarlet Protocol"
+local DEFAULT_COLOR_SCHEME = "Synthwave Alpha (Gogh)"
 local DEFAULT_RELOAD_CONFIG = true
 
 local function config_background(gradient_path)
