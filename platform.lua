@@ -12,7 +12,8 @@ local DEFAULT_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_FAMILY = "FiraCode Nerd Font"
 local DEFAULT_FONT_SIZE = 16.0
-local DEFAULT_COLOR_SCHEME = "tokyonight"
+-- local DEFAULT_COLOR_SCHEME = "tokyonight"
+local DEFAULT_COLOR_SCHEME = require("colorschemes.cyberdream")
 local DEFAULT_RELOAD_CONFIG = true
 
 local function config_background(gradient_path)
