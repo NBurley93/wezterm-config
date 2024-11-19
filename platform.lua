@@ -12,7 +12,6 @@ local DEFAULT_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_FAMILY = "FiraCode Nerd Font"
 local DEFAULT_FONT_SIZE = 16.0
---local DEFAULT_COLOR_SCHEME = require("colorschemes.cyberdream")
 local DEFAULT_RELOAD_CONFIG = true
 
 local function config_background(gradient_path)
@@ -47,7 +46,7 @@ local function get_baseline_platform_config()
 		{ family = DEFAULT_FALLBACK_FONT_FAMILY, weight = DEFAULT_FALLBACK_FONT_WEIGHT, italic = true },
 	})
 	cfg.font_size = DEFAULT_FONT_SIZE
-	cfg.colors = require("colorscheme.cyberdream")
+	cfg.colors = require("colorschemes.cyberdream")
 	cfg.window_background_opacity = 0.8
 	cfg.automatically_reload_config = DEFAULT_RELOAD_CONFIG
 	return cfg
