@@ -16,7 +16,7 @@ common.merge_cfg(config, base_config)
 common.merge_cfg(config, require('platform'))
 common.merge_cfg(config, require('options'))
 common.merge_cfg(config, require('keybinds'))
-print(config)
+common.merge_cfg(config, require('commands'))
 
 -- and finally, return the configuration to wezterm
 return config

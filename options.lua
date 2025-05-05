@@ -5,7 +5,7 @@ function M.config()
 	local cfg = {}
 	cfg.animation_fps = 144
 	cfg.cursor_blink_rate = 0
-	cfg.default_cursor_style = "SteadyBar"
+	cfg.default_cursor_style = "SteadyBlock"
 	cfg.exit_behavior = "CloseOnCleanExit"
 	cfg.exit_behavior_messaging = "Brief"
 	cfg.enable_csi_u_key_encoding = true

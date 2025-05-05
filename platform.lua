@@ -20,7 +20,7 @@ local function config_background(gradient_path)
 			source = {
 				File = gradient_path,
 			},
-			opacity = 0.65,
+			opacity = 1.0,
 			width = "100%",
 			height = "100%",
 		},
@@ -28,7 +28,7 @@ local function config_background(gradient_path)
 			source = {
 				Color = "black",
 			},
-			opacity = 0.85,
+			opacity = 0.65,
 			width = "100%",
 			height = "100%",
 		},
@@ -65,7 +65,7 @@ local function config_windows()
 	cfg.default_prog = { "pwsh" }
 	cfg.initial_cols = 140
 	cfg.initial_rows = 45
-	cfg.background = config_background(wezterm.config_dir .. "\\gradient.jpg")
+	cfg.background = config_background(wezterm.config_dir .. "\\wallpaper.png")
 
 	local mux = wezterm.mux
 	wezterm.on("gui-attached", function(domain)
