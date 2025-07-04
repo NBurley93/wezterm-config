@@ -1,28 +1,45 @@
 -- Configure keybinds
-local act = require("wezterm").action
+local wt = require("wezterm")
+local act = wt.action
 local M = {}
 
 function M.config()
     local cfg = {}
-    cfg.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
+    -- cfg.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
+    cfg.disable_default_key_bindings = true
 
-    local ldrmod = "LEADER"
+    local ldrmod = "ALT"
     local keys = {
         -- Pane splits & navigation
         {
-            key = "|",
-            mods = "LEADER|SHIFT",
+            key = "[",
+            mods = ldrmod,
+            action = act.ActivateTabRelative(-1),
+        },
+        {
+            key = "]",
+            mods = ldrmod,
+            action = act.ActivateTabRelative(1),
+        },
+        {
+            key = "n",
+            mods = ldrmod,
+            action = act.SpawnTab("CurrentPaneDomain"),
+        },
+        {
+            key = "d",
+            mods = ldrmod,
+            action = act.CloseCurrentPane({ confirm = false }),
+        },
+        {
+            key = "s",
+            mods = ldrmod,
             action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
         },
         {
-            key = "-",
+            key = "v",
             mods = ldrmod,
             action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
-        },
-        {
-            key = "x",
-            mods = ldrmod,
-            action = act.CloseCurrentPane({ confirm = true }),
         },
         {
             key = "h",
@@ -30,9 +47,9 @@ function M.config()
             action = act.ActivatePaneDirection("Left"),
         },
         {
-            key = "l",
+            key = "j",
             mods = ldrmod,
-            action = act.ActivatePaneDirection("Right"),
+            action = act.ActivatePaneDirection("Down"),
         },
         {
             key = "k",
@@ -40,14 +57,9 @@ function M.config()
             action = act.ActivatePaneDirection("Up"),
         },
         {
-            key = "j",
+            key = "l",
             mods = ldrmod,
-            action = act.ActivatePaneDirection("Down"),
-        },
-        {
-            key = "s",
-            mods = ldrmod,
-            action = act.PaneSelect({ alphabet = "1234567890" }),
+            action = act.ActivatePaneDirection("Right"),
         },
 
         -- Fast copy-paste
@@ -60,24 +72,6 @@ function M.config()
             key = "v",
             mods = "CTRL|SHIFT",
             action = act.PasteFrom("Clipboard"),
-        },
-
-        -- Open Nvim configs
-        {
-            key = "v",
-            mods = ldrmod,
-            action = act.SplitPane {
-                direction = 'Right',
-                size = { Percent = 50 },
-                command = { args = { 'bash', '-c', 'cd ~/.config/nvim && nvim -c "Oil"' } },
-            }
-        },
-        {
-            key = "v",
-            mods = "LEADER|SHIFT",
-            action = act.SpawnCommandInNewWindow({
-                args = { 'bash', '-c', 'cd ~/.config/nvim && nvim -c "Oil"' }
-            }),
         },
 
         -- Fast scroll

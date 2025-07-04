@@ -7,11 +7,11 @@ local wezterm = require("wezterm")
 local local_platform = wezterm.target_triple
 print("Config Location: " .. wezterm.config_dir)
 
-local DEFAULT_FONT_FAMILY = "Hack Nerd Font"
+local DEFAULT_FONT_FAMILY = "GeistMono NF"
 local DEFAULT_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_WEIGHT = "Regular"
 local DEFAULT_FALLBACK_FONT_FAMILY = "FiraCode Nerd Font"
-local DEFAULT_FONT_SIZE = 16.0
+local DEFAULT_FONT_SIZE = 14.0
 local DEFAULT_RELOAD_CONFIG = true
 
 local function config_background(gradient_path)
@@ -28,7 +28,7 @@ local function config_background(gradient_path)
 			source = {
 				Color = "black",
 			},
-			opacity = 0.65,
+			opacity = 0.90,
 			width = "100%",
 			height = "100%",
 		},
@@ -49,6 +49,7 @@ local function get_baseline_platform_config()
 	cfg.colors = require("colorschemes.cyberdream")
 	cfg.window_background_opacity = 0.8
 	cfg.automatically_reload_config = DEFAULT_RELOAD_CONFIG
+    cfg.term = 'wezterm'
 	return cfg
 end
 
@@ -62,20 +63,12 @@ end
 
 local function config_windows()
 	local cfg = get_baseline_platform_config()
+    cfg.term = 'xterm'
 	cfg.default_prog = { "pwsh" }
 	cfg.initial_cols = 140
-	cfg.initial_rows = 45
+	cfg.initial_rows = 35
 	cfg.background = config_background(wezterm.config_dir .. "\\wallpaper.png")
 
-	local mux = wezterm.mux
-	wezterm.on("gui-attached", function(domain)
-		local workspace = mux.get_active_workspace()
-		for _, window in ipairs(mux.all_windows()) do
-			if window:get_workspace() == workspace then
-				window:gui_window():maximize()
-			end
-		end
-	end)
 	return cfg
 end
 

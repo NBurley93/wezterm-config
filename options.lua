@@ -12,9 +12,6 @@ function M.config()
 	cfg.enable_tab_bar = true
 	cfg.hide_tab_bar_if_only_one_tab = false
 
-    cfg.enable_scroll_bar = false
-    cfg.enable_tab_bar = false
-
     cfg.window_padding = {
         top = 15,
         left = 15,
@@ -22,7 +19,10 @@ function M.config()
         right = 15
     }
 
-    cfg.term = 'wezterm'
+    cfg.inactive_pane_hsb ={
+        saturation = 0.8,
+        brightness = 0.15,
+    }
 
 	return cfg
 end
