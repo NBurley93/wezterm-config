@@ -1,0 +1,30 @@
+[colors]
+ansi = [
+    "#242b3a",
+    "#ff5682",
+    "#7fd06e",
+    "#ffd982",
+    "#00dbea",
+    "#9b8fcb",
+    "#f771be",
+    "#b8b8ba",
+]
+background = "#0c172a"
+brights = [
+    "#373b41",
+    "#c24163",
+    "#6eb35f",
+    "#c3a664",
+    "#00919b",
+    "#9372af",
+    "#ca5c9c",
+    "#485890",
+]
+foreground = "#d2cdf4"
+
+[colors.indexed]
+
+[metadata]
+aliases = []
+author = ""
+name = ""
