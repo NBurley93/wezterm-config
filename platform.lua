@@ -28,7 +28,7 @@ local function config_background(gradient_path)
 			source = {
 				Color = "black",
 			},
-			opacity = 0.90,
+			opacity = 0.75,
 			width = "100%",
 			height = "100%",
 		},
@@ -47,7 +47,7 @@ local function get_baseline_platform_config()
 		{ family = DEFAULT_FALLBACK_FONT_FAMILY, weight = DEFAULT_FALLBACK_FONT_WEIGHT, italic = true },
 	})
 	cfg.font_size = DEFAULT_FONT_SIZE
-    cfg.color_scheme = 'Calamity'
+    cfg.color_scheme = 'Catppuccin Macchiato'
 	cfg.window_background_opacity = 0.8
 	cfg.automatically_reload_config = DEFAULT_RELOAD_CONFIG
     cfg.term = 'wezterm'
