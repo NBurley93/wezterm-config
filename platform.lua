@@ -57,7 +57,6 @@ end
 local function config_linux()
 	local cfg = get_baseline_platform_config()
 	cfg.font_size = 12.0
-	cfg.background = config_background(wezterm.config_dir .. "/gradient.jpg")
 	cfg.window_background_opacity = 0.8
 	return cfg
 end
