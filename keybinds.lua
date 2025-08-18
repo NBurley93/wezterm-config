@@ -62,6 +62,28 @@ function M.config()
             action = act.ActivatePaneDirection("Right"),
         },
 
+        -- Adjust active pane size
+        {
+            key = "LeftArrow",
+            mods = ldrmod,
+            action = act.AdjustPaneSize({ "Left", 5 }),
+        },
+        {
+            key = "RightArrow",
+            mods = ldrmod,
+            action = act.AdjustPaneSize({ "Right", 5 }),
+        },
+        {
+            key = "UpArrow",
+            mods = ldrmod,
+            action = act.AdjustPaneSize({ "Up", 5 }),
+        },
+        {
+            key = "DownArrow",
+            mods = ldrmod,
+            action = act.AdjustPaneSize({ "Down", 5 }),
+        },
+
         -- Fast copy-paste
         {
             key = "c",
