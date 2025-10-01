@@ -13,10 +13,10 @@ function M.config()
 	cfg.hide_tab_bar_if_only_one_tab = false
 
     cfg.window_padding = {
-        top = 15,
-        left = 15,
-        bottom = 15,
-        right = 15
+        top = 0,
+        left = 0,
+        bottom = 0,
+        right = 0
     }
 
     cfg.inactive_pane_hsb ={
