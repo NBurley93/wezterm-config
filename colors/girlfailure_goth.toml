@@ -1,0 +1,37 @@
+[colors]
+foreground = "#F8D7E9"
+background = "#0B0B0C"
+cursor_bg = "#FF4FAE"
+cursor_fg = "#0B0B0C"
+cursor_border = "#FF4FAE"
+selection_bg = "#2A2A2D"
+selection_fg = "#F8D7E9"
+scrollbar_thumb = "#1C1C1E"
+split = "#1C1C1E"
+
+ansi = [
+  "#0B0B0C", # black
+  "#B31237", # red
+  "#FF4FAE", # "green" slot, but pink
+  "#F6AFC5", # yellow
+  "#6B3A7C", # blue (violet)
+  "#E57DB1", # magenta
+  "#C77F95", # cyan (dusty rose)
+  "#CFC9D1", # white
+]
+
+brights = [
+  "#55535A", # bright black
+  "#FF6AA8", # bright red
+  "#F6AFC5", # bright green (again pink)
+  "#FCE8F1", # bright yellow (icing)
+  "#E57DB1", # bright blue (electric lilac)
+  "#FF4FAE", # bright magenta (signature neon)
+  "#F6AFC5", # bright cyan
+  "#FFFFFF", # bright white
+]
+
+[metadata]
+name = "Girlfailure Goth"
+author = "Cabal"
+
