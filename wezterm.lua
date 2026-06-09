@@ -1,9 +1,9 @@
 -- Pull in the wezterm API
-local wezterm = require("wezterm")
-local common = require('common')
+local wezterm = require("wezterm") ---@type Wezterm
+local funcs = require("funcs")
 
 -- This table will hold the configuration.
-local config = {}
+local config = {} ---@type Config
 local base_config = {}
 
 -- In newer versions of wezterm, use the config_builder which will
@@ -12,10 +12,10 @@ if wezterm.config_builder then
 	base_config = wezterm.config_builder()
 end
 
-common.merge_cfg(config, base_config)
-common.merge_cfg(config, require('platform'))
-common.merge_cfg(config, require('options'))
-common.merge_cfg(config, require('keybinds'))
+funcs.merge_cfg(config, base_config)
+funcs.merge_cfg(config, require("platform.route").config())
+funcs.merge_cfg(config, require("options"))
+funcs.merge_cfg(config, require("keybinds"))
 
 -- and finally, return the configuration to wezterm
 return config

@@ -1,6 +1,6 @@
 -- Configure keybinds
-local wt = require("wezterm")
-local act = wt.action
+local wt = require("wezterm") ---@type Wezterm
+local act = wt.action ---@type Action
 local M = {}
 
 function M.config()
@@ -9,6 +9,7 @@ function M.config()
     cfg.disable_default_key_bindings = true
 
     local ldrmod = "ALT"
+    ---@type Key[]
     local keys = {
         -- Pane splits & navigation
         {
