@@ -65,13 +65,6 @@ M.gradient_palettes = {
 	},
 }
 
--- Options
-M.selected_gradient = "twilight"
-M.gradient_opacity = 0.15
-M.background_images = {
-	{ image = "bg.png", black_strength = 0.46 },
-}
-
 function M.get_gradient(name)
 	local palette = M.gradient_palettes[name]
 	if not palette then
@@ -81,37 +74,46 @@ function M.get_gradient(name)
 	return palette
 end
 
-function M.new_background()
-	bg = M.pick_random_bg()
+function M.new_background(config)
+	if not config then
+		config = {}
+	end
+
 	return {
 		{
 			source = {
-				File = M.get_full_filepath(bg.image),
+				File = M.get_full_filepath(config.background.image),
 			},
-			opacity = 1.00,
+			opacity = config.background.opacity,
 			hsb = {
-				hue = 1.0,
-				saturation = 1.15,
-				brightness = 0.55,
+				hue = config.background.color_correction.hue or 1.0,
+				saturation = config.background.color_correction.saturation or 1.0,
+				brightness = config.background.color_correction.brightness or 1.0,
 			},
 			height = "Cover",
 		},
 		{
 			source = {
 				Gradient = {
-					colors = M.get_gradient(M.selected_gradient),
-					orientation = {
-						Linear = { angle = -90.0 },
-					},
+					colors = M.get_gradient(config.gradient.name),
+					orientation = config.gradient.orientation,
 				},
 			},
-			opacity = M.gradient_opacity,
+			opacity = config.gradient.opacity,
 			width = "100%",
 			height = "100%",
 		},
 		{
 			source = {
-				File = M.get_full_filepath("engineer_america.png"),
+				Color = "black",
+			},
+			opacity = config.black_strength,
+			width = "100%",
+			height = "100%",
+		},
+		{
+			source = {
+				File = M.get_full_filepath(config.character.image),
 			},
 			height = "20%",
 			width = "8%",
@@ -121,14 +123,7 @@ function M.new_background()
 			horizontal_align = "Right",
 			horizontal_offset = -24,
 			vertical_offset = 0,
-		},
-		{
-			source = {
-				Color = "black",
-			},
-			opacity = bg.black_strength,
-			width = "100%",
-			height = "100%",
+			opacity = config.character.opacity,
 		},
 	}
 end
