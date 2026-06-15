@@ -1,9 +1,11 @@
 local M = {}
 
-function M.config()
+function M.config(opts)
 	local cfg = {} ---@type Config
 
-	cfg.color_scheme = "Girlfailure Goth"
+	opts = opts or { colorscheme = "Girlfailure Goth" }
+
+	cfg.color_scheme = opts.colorscheme
 
 	return cfg
 end
