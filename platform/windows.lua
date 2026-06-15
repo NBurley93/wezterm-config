@@ -18,7 +18,7 @@ function M.config()
 
 	cfg.window_frame = {
 		font = wezterm.font(fonts.font_window_frame),
-		font_size = 12,
+		font_size = 10,
 	}
 
 	wezterm.on("update-status", function(window)
@@ -41,6 +41,13 @@ function M.config()
 
 	wezterm.on("window-config-reloaded", function(window, pane)
 		window:toast_notification("wezterm", "Configuration reloaded.", nil, 3000)
+	end)
+
+	-- Start maximized window
+	local mux = wezterm.mux
+	wezterm.on("gui-startup", function()
+		local _, _, window = mux.spawn_window({})
+		window:gui_window():maximize()
 	end)
 
 	cfg.background = require("personalization.background").new_background({
