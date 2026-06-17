@@ -12,8 +12,8 @@ function M.config()
 
 	cfg.term = "xterm"
 	cfg.default_prog = { "pwsh", "-NoLogo" }
-	cfg.initial_cols = 220
-	cfg.initial_rows = 60
+	cfg.initial_cols = 120
+	cfg.initial_rows = 50
 	cfg.window_decorations = "RESIZE"
 
 	cfg.window_frame = {
@@ -37,10 +37,6 @@ function M.config()
 			{ Foreground = { Color = fg } },
 			{ Text = " " .. wezterm.hostname() .. " | " .. wezterm.strftime("%a %b %-d %I:%M %P") .. " " },
 		}))
-	end)
-
-	wezterm.on("window-config-reloaded", function(window, pane)
-		window:toast_notification("wezterm", "Configuration reloaded.", nil, 3000)
 	end)
 
 	-- Start maximized window
