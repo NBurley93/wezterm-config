@@ -1,108 +1,163 @@
 -- Configure keybinds
-local wt = require("wezterm") ---@type Wezterm
-local act = wt.action ---@type Action
+local wezterm = require("wezterm") ---@type Wezterm
+local act = wezterm.action ---@type Action
 local M = {}
 
+local function is_nvim(pane)
+	return pane:get_user_vars().IS_NVIM == "true"
+end
+
+local function neovim_passthru(nvim_action, wezterm_action)
+	return wezterm.action_callback(function(win, pane)
+		-- Passthru to nvim
+		win:perform_action(is_nvim(pane) and nvim_action or wezterm_action, pane)
+	end)
+end
+
+local function forward_keybind(key, mods)
+	---@type Wezterm.Action.KeyAssignmentLiteral
+	return { SendKey = { key = key, mods = mods } }
+end
+
+local function remap_forward_keybind(key_combo)
+	return act.Multiple(key_combo)
+end
+
+local function toggle_term()
+	return {
+		key = "`",
+		mods = "CTRL",
+		action = wezterm.action_callback(function(window, pane)
+			local tab = pane:tab()
+			local panes_with_info = tab:panes_with_info()
+
+			local have_only_one = #tab:panes() == 1
+			if have_only_one then
+				pane:split({ direction = "Bottom" })
+				return
+			end
+
+			local pane_is_zoomed = false
+			for _, pane_info in ipairs(panes_with_info) do
+				if pane_info.is_active then
+					pane_is_zoomed = pane_info.is_zoomed
+					break
+				end
+			end
+
+			if pane_is_zoomed then
+				tab:set_zoomed(false)
+				window:perform_action({ ActivatePaneDirection = "Down" }, pane)
+			else
+				window:perform_action({ ActivatePaneDirection = "Up" }, pane)
+				tab:set_zoomed(true)
+			end
+		end),
+	}
+end
+
+local pane_direction_keys = {
+	h = "Left",
+	j = "Down",
+	k = "Up",
+	l = "Right",
+}
+
+local function split_nav(resize_or_move, key)
+	return {
+		key = key,
+		mods = resize_or_move == "resize" and "CTRL|SHIFT" or "CTRL",
+		action = neovim_passthru(
+			forward_keybind(key, resize_or_move == "resize" and "CTRL|SHIFT" or "CTRL"),
+			resize_or_move == "resize" and { AdjustPaneSize = { pane_direction_keys[key], 3 } }
+				or { ActivatePaneDirection = pane_direction_keys[key] }
+		),
+	}
+end
+
+local function split_handle(split_type, key)
+	return {
+		key = key,
+		mods = "ALT",
+		action = neovim_passthru(
+			forward_keybind(key, "ALT"),
+			split_type == "horizontal" and act.SplitHorizontal({ domain = "CurrentPaneDomain" })
+				or act.SplitVertical({ domain = "CurrentPaneDomain" })
+		),
+	}
+end
+
 function M.config()
-    local cfg = {}
-    -- cfg.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
-    cfg.disable_default_key_bindings = true
+	local cfg = {}
+	cfg.disable_default_key_bindings = true
 
-    local ldrmod = "ALT"
-    ---@type Key[]
-    local keys = {
-        -- Pane splits & navigation
-        {
-            key = "[",
-            mods = ldrmod,
-            action = act.ActivateTabRelative(-1),
-        },
-        {
-            key = "]",
-            mods = ldrmod,
-            action = act.ActivateTabRelative(1),
-        },
-        {
-            key = "n",
-            mods = ldrmod,
-            action = act.SpawnTab("CurrentPaneDomain"),
-        },
-        {
-            key = "d",
-            mods = ldrmod,
-            action = act.CloseCurrentPane({ confirm = false }),
-        },
-        {
-            key = "s",
-            mods = ldrmod,
-            action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
-        },
-        {
-            key = "v",
-            mods = ldrmod,
-            action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
-        },
-        {
-            key = "h",
-            mods = ldrmod,
-            action = act.ActivatePaneDirection("Left"),
-        },
-        {
-            key = "j",
-            mods = ldrmod,
-            action = act.ActivatePaneDirection("Down"),
-        },
-        {
-            key = "k",
-            mods = ldrmod,
-            action = act.ActivatePaneDirection("Up"),
-        },
-        {
-            key = "l",
-            mods = ldrmod,
-            action = act.ActivatePaneDirection("Right"),
-        },
+	---@type Key[]
+	local keys = {
+		{
+			key = "n",
+			mods = "ALT",
+			action = act.SpawnCommandInNewTab({ cwd = wezterm.home_dir }),
+		},
+		{
+			key = "q",
+			mods = "ALT",
+			action = act.CloseCurrentPane({ confirm = false }),
+		},
 
-        -- Adjust active pane size
-        {
-            key = "LeftArrow",
-            mods = ldrmod,
-            action = act.AdjustPaneSize({ "Left", 5 }),
-        },
-        {
-            key = "RightArrow",
-            mods = ldrmod,
-            action = act.AdjustPaneSize({ "Right", 5 }),
-        },
-        {
-            key = "UpArrow",
-            mods = ldrmod,
-            action = act.AdjustPaneSize({ "Up", 5 }),
-        },
-        {
-            key = "DownArrow",
-            mods = ldrmod,
-            action = act.AdjustPaneSize({ "Down", 5 }),
-        },
+		-- Debug panel
+		{
+			key = "D",
+			mods = "CTRL",
+			action = act.ShowDebugOverlay,
+		},
 
-        -- Fast copy-paste
-        {
-            key = "c",
-            mods = "CTRL|SHIFT",
-            action = act.CopyTo("Clipboard"),
-        },
-        {
-            key = "v",
-            mods = "CTRL|SHIFT",
-            action = act.PasteFrom("Clipboard"),
-        },
+		toggle_term(),
 
-        -- Fast scroll
-        { key = 'PageUp',   mods = 'SHIFT', action = act.ScrollByPage(-1) },
-        { key = 'PageDown', mods = 'SHIFT', action = act.ScrollByPage(1) },
-    }
-    cfg.keys = keys
-    return cfg
+		-- Fast copy-paste
+		{
+			key = "C",
+			mods = "CTRL",
+			action = act.CopyTo("Clipboard"),
+		},
+		{
+			key = "V",
+			mods = "CTRL",
+			action = act.PasteFrom("Clipboard"),
+		},
+
+		-- VI Mode
+		{
+			key = "v",
+			mods = "ALT",
+			action = act.ActivateCopyMode,
+		},
+
+		split_handle("horizontal", "\\"),
+		split_handle("vertical", "-"),
+
+		{ key = ",", mods = "ALT", action = act.ActivateTabRelative(-1) },
+		{ key = ".", mods = "ALT", action = act.ActivateTabRelative(1) },
+
+		-- Fast scroll
+		{ key = "PageUp", mods = "SHIFT", action = act.ScrollByPage(-1) },
+		{ key = "PageDown", mods = "SHIFT", action = act.ScrollByPage(1) },
+	}
+
+	for k in pairs(pane_direction_keys) do
+		table.insert(keys, split_nav("resize", k))
+		table.insert(keys, split_nav("move", k))
+	end
+
+	for i = 1, 5, 1 do
+		table.insert(keys, {
+			key = tostring(i),
+			mods = "CTRL",
+			action = act.ActivateTab(i - 1),
+		})
+	end
+
+	cfg.keys = keys
+	return cfg
 end
 
 return M.config()

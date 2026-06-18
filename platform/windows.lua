@@ -2,42 +2,25 @@ local M = {}
 
 function M.config()
 	local fonts = require("personalization.font")
-	cfg = require("platform.baseline").config({
+	local cfg = require("platform.baseline").config({
 		colorscheme = "Girlfailure Goth",
 		font = fonts.term_font_hack,
 		fallback = fonts.term_font_firacode,
 		fontsize = 15.0,
 	}) ---@type Config
-	local wezterm = require("wezterm")
+
+	local wezterm = require("wezterm") ---@type Wezterm
 
 	cfg.term = "xterm"
 	cfg.default_prog = { "pwsh", "-NoLogo" }
 	cfg.initial_cols = 120
 	cfg.initial_rows = 50
-	cfg.window_decorations = "RESIZE"
+	cfg.window_decorations = "TITLE|RESIZE"
 
 	cfg.window_frame = {
 		font = wezterm.font(fonts.font_window_frame),
 		font_size = 10,
 	}
-
-	wezterm.on("update-status", function(window)
-		local SOLID_LEFT_ARROW = ""
-
-		local color_scheme = window:effective_config().resolved_palette
-		local bg = color_scheme.background
-		local fg = color_scheme.foreground
-
-		window:set_right_status(wezterm.format({
-			{ Background = { Color = "none" } },
-			{ Foreground = { Color = bg } },
-			{ Text = SOLID_LEFT_ARROW },
-
-			{ Background = { Color = bg } },
-			{ Foreground = { Color = fg } },
-			{ Text = " " .. wezterm.hostname() .. " | " .. wezterm.strftime("%a %b %-d %I:%M %P") .. " " },
-		}))
-	end)
 
 	-- Start maximized window
 	local mux = wezterm.mux
