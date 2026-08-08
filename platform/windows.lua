@@ -3,7 +3,8 @@ local M = {}
 function M.config()
 	local fonts = require("personalization.font")
 	local cfg = require("platform.baseline").config({
-		colorscheme = "Girlfailure Goth",
+		-- colorscheme = "Girlfailure Goth",
+		colorscheme = "Kanagawa Dragon (Gogh)",
 		font = fonts.term_font_hack,
 		fallback = fonts.term_font_firacode,
 		fontsize = 15.0,
@@ -33,7 +34,7 @@ function M.config()
 		black_strength = 0.75,
 		background = {
 			image = "bg.png",
-			opacity = 0.00,
+			opacity = 1.00,
 			color_correction = {
 				hue = 1.0,
 				saturation = 1.15,
@@ -42,7 +43,7 @@ function M.config()
 		},
 		gradient = {
 			name = "dusk",
-			opacity = 0.75,
+			opacity = 0.12,
 			orientation = {
 				Linear = { angle = 90.0 },
 			},
@@ -54,7 +55,7 @@ function M.config()
 	})
 
 	-- Transparency
-	cfg.window_background_opacity = 0.0
+	cfg.window_background_opacity = 1.0
 	-- cfg.win32_system_backdrop = "Acrylic"
 	cfg.front_end = "WebGpu"
 	cfg.webgpu_power_preference = "HighPerformance"
