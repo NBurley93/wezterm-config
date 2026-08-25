@@ -4,7 +4,8 @@ function M.config()
 	local fonts = require("personalization.font")
 	local cfg = require("platform.baseline").config({
 		-- colorscheme = "Girlfailure Goth",
-		colorscheme = "Kanagawa Dragon (Gogh)",
+		-- colorscheme = "Kanagawa Dragon (Gogh)",
+		colorscheme = "kanagawabones",
 		font = fonts.term_font_hack,
 		fallback = fonts.term_font_firacode,
 		fontsize = 15.0,

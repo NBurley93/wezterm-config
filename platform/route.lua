@@ -17,15 +17,12 @@ function M.config()
 	local local_platform = wezterm.target_triple
 	local route_key = nil
 	if local_platform == WINDOWS then
-		print("Platform is Windows")
 		route_key = "windows"
 	end
 	if local_platform == MACOS or local_platform == MACSIL then
-		print("Platform is MacOS")
 		route_key = "macos"
 	end
 	if local_platform == LINUX then
-		print("Platform is Linux")
 		route_key = "linux"
 	end
 	if not route_key then
