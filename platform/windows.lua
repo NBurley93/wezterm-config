@@ -32,7 +32,7 @@ function M.config()
 	end)
 
 	cfg.background = require("personalization.background").new_background({
-		black_strength = 0.75,
+		black_strength = 0.45,
 		background = {
 			image = "bg.png",
 			opacity = 1.00,
@@ -43,10 +43,10 @@ function M.config()
 			},
 		},
 		gradient = {
-			name = "dusk",
-			opacity = 0.12,
+			name = "batman_beyond",
+			opacity = 0.15,
 			orientation = {
-				Linear = { angle = 90.0 },
+				Linear = { angle = -90.0 },
 			},
 		},
 		character = {
