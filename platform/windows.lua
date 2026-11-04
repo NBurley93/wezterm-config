@@ -5,7 +5,8 @@ function M.config()
 	local cfg = require("platform.baseline").config({
 		-- colorscheme = "Girlfailure Goth",
 		-- colorscheme = "Kanagawa Dragon (Gogh)",
-		colorscheme = "kanagawabones",
+		-- colorscheme = "kanagawabones",
+		colorscheme = "Neo Gotham",
 		font = fonts.term_font_hack,
 		fallback = fonts.term_font_firacode,
 		fontsize = 15.0,
@@ -22,6 +23,8 @@ function M.config()
 	cfg.window_frame = {
 		font = wezterm.font(fonts.font_window_frame),
 		font_size = 10,
+		active_titlebar_bg = "#050506",
+		inactive_titlebar_bg = "#050506",
 	}
 
 	-- Start maximized window

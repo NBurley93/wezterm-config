@@ -1,0 +1,61 @@
+[colors]
+foreground = "#e8e6e3"
+background = "#08080a"
+cursor_bg = "#e0112b"
+cursor_fg = "#08080a"
+cursor_border = "#e0112b"
+selection_bg = "#4a1620"
+selection_fg = "#e8e6e3"
+scrollbar_thumb = "#2a1a1e"
+split = "#7a1f2e"
+
+# Matches the terminal colors in Neovim's Neo-Gotham theme
+ansi = [
+  "#0e0e10", # black
+  "#ff3b4e", # red
+  "#4fb286", # green
+  "#ffb000", # yellow
+  "#8fa3b8", # blue
+  "#c25a6b", # magenta
+  "#7fb8c8", # cyan
+  "#b9b7b4", # white
+]
+
+brights = [
+  "#6b6e75", # bright black
+  "#ff6b78", # bright red
+  "#6fd6a8", # bright green
+  "#ffc94d", # bright yellow
+  "#b4c4d6", # bright blue
+  "#e07a8b", # bright magenta
+  "#a3d4e0", # bright cyan
+  "#e8e6e3", # bright white
+]
+
+[colors.tab_bar]
+background = "#050506"
+inactive_tab_edge = "#2a1a1e"
+
+[colors.tab_bar.active_tab]
+bg_color = "#e0112b"
+fg_color = "#ffffff"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#140a0d"
+fg_color = "#80848c"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#2a1a1e"
+fg_color = "#e8e6e3"
+
+[colors.tab_bar.new_tab]
+bg_color = "#050506"
+fg_color = "#80848c"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#2a1a1e"
+fg_color = "#e8e6e3"
+
+[metadata]
+name = "Neo Gotham"
