@@ -7,7 +7,7 @@ function M.config(opts)
 	funcs.merge_cfg(cfg, require("personalization.font").config(opts))
 	funcs.merge_cfg(cfg, require("personalization.color").config(opts))
 	cfg.automatically_reload_config = true
-	cfg.term = "wezterm"
+	cfg.term = "xterm-256color"
 	cfg.front_end = "WebGpu"
 	return cfg
 end

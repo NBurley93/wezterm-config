@@ -7,14 +7,14 @@ function M.config()
 		-- colorscheme = "Kanagawa Dragon (Gogh)",
 		-- colorscheme = "kanagawabones",
 		colorscheme = "Neo Gotham",
-		font = fonts.term_font_hack,
-		fallback = fonts.term_font_firacode,
-		fontsize = 15.0,
+		font = fonts.term_font_openmono_kinky,
+		fallback = fonts.term_font_openmono_nerd,
+		fontsize = 14.0,
 	}) ---@type Config
 
 	local wezterm = require("wezterm") ---@type Wezterm
 
-	cfg.term = "xterm"
+	cfg.term = "xterm-256color"
 	cfg.default_prog = { "pwsh", "-NoLogo" }
 	cfg.initial_cols = 120
 	cfg.initial_rows = 50
@@ -26,13 +26,6 @@ function M.config()
 		active_titlebar_bg = "#050506",
 		inactive_titlebar_bg = "#050506",
 	}
-
-	-- Start maximized window
-	local mux = wezterm.mux
-	wezterm.on("gui-startup", function()
-		local _, _, window = mux.spawn_window({})
-		window:gui_window():maximize()
-	end)
 
 	cfg.background = require("personalization.background").new_background({
 		black_strength = 0.45,
@@ -52,16 +45,8 @@ function M.config()
 				Linear = { angle = -90.0 },
 			},
 		},
-		character = {
-			opacity = 0.00,
-			image = "engineer_america.png",
-		},
 	})
 
-	-- Transparency
-	cfg.window_background_opacity = 1.0
-	-- cfg.win32_system_backdrop = "Acrylic"
-	cfg.front_end = "WebGpu"
 	cfg.webgpu_power_preference = "HighPerformance"
 	return cfg
 end

@@ -31,9 +31,8 @@ local function toggle_term()
 			local tab = pane:tab()
 			local panes_with_info = tab:panes_with_info()
 
-			local have_only_one = #tab:panes() == 1
-			if have_only_one then
-				pane:split({ direction = "Bottom" })
+			if #panes_with_info == 1 then
+				pane:split({ direction = "Bottom", size = 0.3 })
 				return
 			end
 
@@ -107,7 +106,7 @@ function M.config()
 		-- Debug panel
 		{
 			key = "D",
-			mods = "CTRL",
+			mods = "CTRL|SHIFT",
 			action = act.ShowDebugOverlay,
 		},
 
@@ -116,12 +115,12 @@ function M.config()
 		-- Fast copy-paste
 		{
 			key = "C",
-			mods = "CTRL",
+			mods = "CTRL|SHIFT",
 			action = act.CopyTo("Clipboard"),
 		},
 		{
 			key = "V",
-			mods = "CTRL",
+			mods = "CTRL|SHIFT",
 			action = act.PasteFrom("Clipboard"),
 		},
 
@@ -141,6 +140,18 @@ function M.config()
 		-- Fast scroll
 		{ key = "PageUp", mods = "SHIFT", action = act.ScrollByPage(-1) },
 		{ key = "PageDown", mods = "SHIFT", action = act.ScrollByPage(1) },
+
+		-- Utility / navigation
+		{ key = "p", mods = "CTRL|SHIFT", action = act.ActivateCommandPalette },
+		{ key = "f", mods = "CTRL|SHIFT", action = act.Search("CurrentSelectionOrEmptyString") },
+		{ key = "Space", mods = "CTRL|SHIFT", action = act.QuickSelect },
+		{ key = "z", mods = "CTRL|SHIFT", action = act.TogglePaneZoomState },
+		{ key = "r", mods = "CTRL|SHIFT", action = act.ReloadConfiguration },
+
+		-- Font size
+		{ key = "=", mods = "CTRL", action = act.IncreaseFontSize },
+		{ key = "-", mods = "CTRL", action = act.DecreaseFontSize },
+		{ key = "0", mods = "CTRL", action = act.ResetFontSize },
 	}
 
 	for k in pairs(pane_direction_keys) do

@@ -4,20 +4,7 @@ local wezterm = require("wezterm") ---@type Wezterm
 M.background_basepath = "images"
 
 function M.get_full_filepath(fname)
-	return wezterm.config_dir .. "\\" .. M.background_basepath .. "\\" .. fname
-end
-
-function M.pick_random_bg()
-	return M.background_images[math.random(#M.background_images)]
-end
-
-function M.get_random_bg()
-	local bg = M.pick_random_bg()
-	return M.config_background(M.get_full_filepath(bg.image), bg.black_strength)
-end
-
-function M.make_bg(file, opacity)
-	return M.config_background(M.get_full_filepath(file), opacity)
+	return wezterm.config_dir .. "/" .. M.background_basepath .. "/" .. fname
 end
 
 M.gradient_palettes = {
@@ -75,31 +62,31 @@ M.gradient_palettes = {
 function M.get_gradient(name)
 	local palette = M.gradient_palettes[name]
 	if not palette then
-		palette = { "#000000", "#FFFFFF" }
 		error("Gradient palette '" .. name .. "' not found.")
 	end
 	return palette
 end
 
 function M.new_background(config)
-	if not config then
-		config = {}
-	end
+	config = config or {}
+	local layers = {}
 
-	return {
-		{
-			source = {
-				File = M.get_full_filepath(config.background.image),
-			},
+	if config.background and (config.background.opacity or 1.0) > 0 then
+		local cc = config.background.color_correction or {}
+		table.insert(layers, {
+			source = { File = M.get_full_filepath(config.background.image) },
 			opacity = config.background.opacity,
 			hsb = {
-				hue = config.background.color_correction.hue or 1.0,
-				saturation = config.background.color_correction.saturation or 1.0,
-				brightness = config.background.color_correction.brightness or 1.0,
+				hue = cc.hue or 1.0,
+				saturation = cc.saturation or 1.0,
+				brightness = cc.brightness or 1.0,
 			},
 			height = "Cover",
-		},
-		{
+		})
+	end
+
+	if config.gradient and (config.gradient.opacity or 1.0) > 0 then
+		table.insert(layers, {
 			source = {
 				Gradient = {
 					colors = M.get_gradient(config.gradient.name),
@@ -109,19 +96,21 @@ function M.new_background(config)
 			opacity = config.gradient.opacity,
 			width = "100%",
 			height = "100%",
-		},
-		{
-			source = {
-				Color = "black",
-			},
+		})
+	end
+
+	if config.black_strength and config.black_strength > 0 then
+		table.insert(layers, {
+			source = { Color = "black" },
 			opacity = config.black_strength,
 			width = "100%",
 			height = "100%",
-		},
-		{
-			source = {
-				File = M.get_full_filepath(config.character.image),
-			},
+		})
+	end
+
+	if config.character and (config.character.opacity or 1.0) > 0 then
+		table.insert(layers, {
+			source = { File = M.get_full_filepath(config.character.image) },
 			height = "20%",
 			width = "8%",
 			repeat_x = "NoRepeat",
@@ -131,8 +120,10 @@ function M.new_background(config)
 			horizontal_offset = -24,
 			vertical_offset = 0,
 			opacity = config.character.opacity,
-		},
-	}
+		})
+	end
+
+	return layers
 end
 
 return M

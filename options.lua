@@ -2,7 +2,9 @@ local M = {}
 
 function M.config()
 	local cfg = {} ---@type Config
-	cfg.animation_fps = 165
+	cfg.max_fps = 165
+	cfg.animation_fps = 60
+	cfg.scrollback_lines = 10000
 	cfg.cursor_blink_ease_in = "Linear"
 	cfg.cursor_blink_ease_out = "Linear"
 	cfg.cursor_thickness = 2
@@ -22,8 +24,8 @@ function M.config()
 	}
 
 	cfg.inactive_pane_hsb = {
-		saturation = 1.0,
-		brightness = 0.10,
+		saturation = 0.9,
+		brightness = 0.6,
 	}
 
 	return cfg
