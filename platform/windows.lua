@@ -16,16 +16,34 @@ function M.config()
 
 	cfg.term = "xterm-256color"
 	cfg.default_prog = { "pwsh", "-NoLogo" }
-	cfg.initial_cols = 120
-	cfg.initial_rows = 50
 	cfg.window_decorations = "TITLE|RESIZE"
 
 	cfg.window_frame = {
 		font = wezterm.font(fonts.font_window_frame),
-		font_size = 10,
+		font_size = 11,
 		active_titlebar_bg = "#050506",
 		inactive_titlebar_bg = "#050506",
 	}
+
+	wezterm.on("gui-startup", function(cmd)
+		local screens = wezterm.gui.screens()
+		local screen = screens.active or screens.main
+
+		local width = math.floor(screen.width * 0.65)
+		local height = math.floor(screen.height * 0.88)
+		local x = math.floor(screen.width * 0.02)
+		local y = math.floor(screen.height * 0.02)
+
+		cmd = cmd or {}
+		cmd.position = cmd.position or {
+			x = x,
+			y = y,
+			origin = "ActiveScreen",
+		}
+
+		local _, _, window = wezterm.mux.spawn_window(cmd)
+		window:gui_window():set_inner_size(width, height)
+	end)
 
 	cfg.background = require("personalization.background").new_background({
 		black_strength = 0.45,
